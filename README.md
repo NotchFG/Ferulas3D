@@ -1,61 +1,35 @@
-Set-Content -Path 'C:\Users\Taitu\Desktop\Ferulas3Dv2\.gitignore' -Encoding UTF8 -Value @"
-# OS / editors
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-
-# Logs
-*.log
-ngserve.err.log
-ngserve.out.log
-
-# Python
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-*.sqlite3
-db.sqlite3
-.env
-.env.*
-venv/
-env/
-backend/env/
-media/
-staticfiles/
-
-# Node / Angular
-node_modules/
-dist/
-.tmp/
-.angular/
-coverage/
-
-# Local
-*.local
-"@
-@'
 # Ferulas 3D Studio
 
 Aplicación web para gestionar pacientes y escaneos 3D, con flujo de carga y laboratorio de corte para férulas.
 
 ## Stack
 
-- **Frontend:** Angular (standalone), TypeScript
+- **Frontend:** Angular (standalone) + TypeScript
 - **Backend:** Django + Django REST Framework
-- **DB (dev):** SQLite
+- **Base de datos (desarrollo):** SQLite
 
-## Estructura
+## Funcionalidades
+
+- Gestión de pacientes
+- Carga de escaneos 3D
+- Visualización/laboratorio de corte de escaneos
+- Autenticación por usuario
+
+## Estructura del proyecto
 
 ```text
 backend/    API Django y procesamiento
 frontend/   Aplicación Angular
 ```
 
-## Desarrollo local
+## Requisitos
 
-### Backend
+- Python 3.10+ (recomendado)
+- Node.js 18+ y npm
+
+## Ejecución local
+
+### 1) Backend (Django)
 
 ```bash
 cd backend
@@ -68,7 +42,7 @@ python manage.py migrate
 python manage.py runserver 127.0.0.1:8000
 ```
 
-### Frontend
+### 2) Frontend (Angular)
 
 ```bash
 cd frontend
@@ -76,9 +50,20 @@ npm install
 npm start
 ```
 
-Frontend: http://127.0.0.1:4200
+Aplicación: http://127.0.0.1:4200  
+API: http://127.0.0.1:8000
 
-## Notas
+## Usuario de desarrollo
 
-- No subas `db.sqlite3`, `media/`, `env/` ni `.env` al repositorio.
-- Este repo contiene el código fuente del proyecto (sin datos de prueba locales).
+Si usas una base local existente, el proyecto puede tener un usuario de desarrollo configurado (ej. `user`).  
+Para un entorno limpio, crea tu propio superusuario:
+
+```bash
+cd backend/ferulas3d
+python manage.py createsuperuser
+```
+
+## Notas importantes
+
+- No se versionan datos locales ni archivos sensibles/generados: `db.sqlite3`, `media/`, `env/`, `node_modules/`, `.angular/`, `.env`.
+- Antes de subir cambios, verifica que no existan archivos de prueba o datos personales en `backend/ferulas3d/media/`.
