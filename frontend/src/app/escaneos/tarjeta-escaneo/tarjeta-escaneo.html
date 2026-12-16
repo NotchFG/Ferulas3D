@@ -1,0 +1,248 @@
+@let e = escaneo();
+
+<li class="border-b border-slate-200 p-5 last:border-0 dark:border-slate-800">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div>
+      <strong>{{ e.zona_display }}</strong>
+      <p-badge [value]="e.formato" severity="secondary" />
+      @if (e.tiene_limpio) {
+        <p-badge value="Procesado" severity="success" />
+      }
+      @if (e.tiene_volumen) {
+        <p-badge value="Con grosor" severity="info" />
+      }
+      @if (e.tiene_ventilado) {
+        <p-badge value="Ventilado" severity="warn" />
+      }
+      <div class="mt-1 text-[0.75rem] text-slate-500 dark:text-slate-400">
+        {{ e.creado | date: 'dd/MM/yyyy HH:mm' }}
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-2">
+      <a
+        pButton
+        severity="secondary"
+        variant="outlined"
+        size="small"
+        [routerLink]="['/escaneos', e.id, 'visor']"
+        [queryParams]="{ version: 'original' }"
+      >Original</a>
+
+      @if (e.tiene_limpio) {
+        <a
+          pButton
+          severity="success"
+          variant="outlined"
+          size="small"
+          [routerLink]="['/escaneos', e.id, 'visor']"
+          [queryParams]="{ version: 'limpio' }"
+        >Procesado</a>
+      }
+      @if (e.tiene_volumen) {
+        <a
+          pButton
+          severity="primary"
+          variant="outlined"
+          size="small"
+          [routerLink]="['/escaneos', e.id, 'visor']"
+          [queryParams]="{ version: 'volumen' }"
+        >Con grosor</a>
+      }
+      @if (e.tiene_ventilado) {
+        <a
+          pButton
+          severity="info"
+          variant="outlined"
+          size="small"
+          [routerLink]="['/escaneos', e.id, 'visor']"
+          [queryParams]="{ version: 'ventilado' }"
+        >Ventilado</a>
+      }
+
+      <a pButton severity="primary" size="small" [routerLink]="['/escaneos', e.id, 'laboratorio']">
+        Ajustar corte
+      </a>
+
+      <button
+        pButton
+        severity="danger"
+        variant="outlined"
+        size="small"
+        type="button"
+        title="Eliminar escaneo"
+        (click)="eliminar()"
+      >
+        Eliminar
+      </button>
+    </div>
+  </div>
+
+  @if (e.reporte.vertices_inicio) {
+    <div class="mt-2 text-[0.75rem] text-slate-500 dark:text-slate-400">
+      Vértices: {{ e.reporte.vertices_inicio }} → {{ e.reporte.vertices_final }} ·
+      Caras: {{ e.reporte.caras_inicio }} → {{ e.reporte.caras_final }} ·
+      Partes descartadas: {{ e.reporte.partes_descartadas }}
+    </div>
+  }
+
+  @if (e.tiene_limpio) {
+    <div class="mt-2 flex flex-wrap items-center gap-2">
+      <label class="mb-0 text-[0.75rem] text-slate-500 dark:text-slate-400">Grosor (mm)</label>
+      <input
+        type="number"
+        pInputText
+        class="w-20"
+        [value]="grosor()"
+        [min]="rangoGrosor().min"
+        [max]="rangoGrosor().max"
+        step="0.5"
+        (input)="grosor.set(+$any($event.target).value)"
+      />
+      <button
+        pButton
+        severity="primary"
+        size="small"
+        type="button"
+        [disabled]="estaOcupado('volumen')"
+        (click)="generarVolumen()"
+      >
+        @if (estaOcupado('volumen')) {
+          Generando…
+        } @else if (e.tiene_volumen) {
+          Regenerar volumen
+        } @else {
+          Generar volumen
+        }
+      </button>
+    </div>
+  }
+
+  @if (e.reporte.volumen) {
+    <div class="mt-2 text-[0.75rem] text-slate-500 dark:text-slate-400">
+      Grosor: {{ e.reporte.volumen.grosor_mm }} mm ·
+      Cerrada: {{ e.reporte.volumen.watertight_volumen ? 'Sí' : 'No' }}
+      @if (e.reporte.volumen.volumen_cm3) {
+        · Volumen: {{ e.reporte.volumen.volumen_cm3 }} cm³
+      }
+      @if (e.reporte.volumen.revisar_unidades) {
+        <br />
+        <span class="text-red-600 dark:text-red-400">
+          Revisa las unidades: el modelo mide {{ e.reporte.volumen.tamano_mm?.join(' × ') }} mm
+          y se asume que está en milímetros.
+        </span>
+      }
+    </div>
+  }
+
+  @if (e.tiene_volumen) {
+    <div class="mt-2 flex flex-wrap items-end gap-2">
+      <div>
+        <label class="block text-[0.75rem] text-slate-500 dark:text-slate-400">Ventilación</label>
+        <p-select
+          class="w-[150px]"
+          [options]="patrones()"
+          optionLabel="nombre"
+          optionValue="clave"
+          [ngModel]="patron()"
+          (ngModelChange)="cambiarPatron($event)"
+        />
+      </div>
+      <div>
+        <label class="block text-[0.75rem] text-slate-500 dark:text-slate-400">Tamaño (mm)</label>
+        <input
+          type="number"
+          pInputText
+          class="w-20"
+          min="4"
+          max="25"
+          step="0.5"
+          [value]="tamano()"
+          [disabled]="esSolida()"
+          (input)="tamano.set(+$any($event.target).value)"
+        />
+      </div>
+      <div>
+        <label class="block text-[0.75rem] text-slate-500 dark:text-slate-400">Separación (mm)</label>
+        <input
+          type="number"
+          pInputText
+          class="w-20"
+          min="3"
+          max="15"
+          step="0.5"
+          [value]="espaciado()"
+          [disabled]="esSolida()"
+          (input)="espaciado.set(+$any($event.target).value)"
+        />
+      </div>
+      <button
+        pButton
+        severity="info"
+        size="small"
+        type="button"
+        [disabled]="estaOcupado('ventilacion')"
+        (click)="aplicarVentilacion()"
+      >
+        @if (estaOcupado('ventilacion')) {
+          Aplicando…
+        } @else if (e.tiene_ventilado) {
+          Cambiar ventilación
+        } @else {
+          Aplicar ventilación
+        }
+      </button>
+    </div>
+  }
+
+  @if (e.reporte.ventilacion) {
+    <div class="mt-2 text-[0.75rem] text-slate-500 dark:text-slate-400">
+      Patrón: {{ e.reporte.ventilacion.patron }}
+      @if (e.reporte.ventilacion.orificios) {
+        · Orificios: {{ e.reporte.ventilacion.orificios }}
+        · Peso reducido: {{ e.reporte.ventilacion.reduccion_pct }}%
+        · Volumen final: {{ e.reporte.ventilacion.volumen_final_cm3 }} cm³
+      }
+    </div>
+  }
+
+  @if (e.reporte.validacion; as validacion) {
+    <div class="mt-2 text-sm">
+      <strong>Validación:</strong>
+      @if (validacion.aprobado) {
+        <p-badge value="Aprobada" severity="success" />
+      } @else {
+        <p-badge value="No apta para imprimir" severity="danger" />
+      }
+      <span class="text-slate-500 dark:text-slate-400">
+        · {{ validacion.dimensiones_mm[0] }} × {{ validacion.dimensiones_mm[1] }} ×
+        {{ validacion.dimensiones_mm[2] }} mm
+      </span>
+      <ul class="mt-1 mb-2 list-none p-0">
+        @for (check of validacion.checks; track check.nombre) {
+          <li>
+            @if (check.estado === 'ok') {
+              <span class="text-emerald-500">✔</span>
+            } @else if (check.estado === 'warn') {
+              <span class="text-amber-500">⚠</span>
+            } @else {
+              <span class="text-red-500">✘</span>
+            }
+            <strong>{{ check.nombre }}:</strong>
+            <span class="text-slate-500 dark:text-slate-400">{{ check.detalle }}</span>
+          </li>
+        }
+      </ul>
+      @if (validacion.aprobado) {
+        <div class="flex gap-2">
+          <button pButton severity="success" size="small" type="button" (click)="descargar('stl')">
+            Descargar STL
+          </button>
+          <button pButton severity="success" variant="outlined" size="small" type="button" (click)="descargar('3mf')">
+            Descargar 3MF
+          </button>
+        </div>
+      }
+    </div>
+  }
+</li>

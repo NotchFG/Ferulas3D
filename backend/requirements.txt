@@ -1,0 +1,23 @@
+# Férulas 3D Studio — Dependencias
+# Python 3.14
+
+# Framework
+Django==6.1.2
+
+# API REST
+djangorestframework==3.18.3
+djangorestframework-simplejwt==5.5.1
+django-cors-headers==4.9.0
+
+# Procesamiento de mallas 3D
+trimesh==5.1.1
+numpy==2.5.4
+manifold3d==3.5.4
+
+# Soporte requerido por trimesh (NO son opcionales)
+# networkx -> fill_holes / detección de bordes
+# scipy    -> split() de componentes conexas
+# pillow   -> archivos .obj con texturas y materiales (.mtl)
+networkx==3.7
+scipy==1.18.1
+pillow==12.3.0

@@ -1,0 +1,11 @@
+# Entorno virtual y artefactos de Python
+env/
+__pycache__/
+*.py[cod]
+
+# Base de datos local de desarrollo
+db.sqlite3
+
+# Archivos subidos y estáticos generados
+media/
+staticfiles/

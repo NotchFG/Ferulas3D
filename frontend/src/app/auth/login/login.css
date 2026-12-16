@@ -1,0 +1,5 @@
+/* p-iconfield es un componente de PrimeNG: se fuerza a ocupar el ancho del campo. */
+p-iconfield {
+  display: block;
+  width: 100%;
+}

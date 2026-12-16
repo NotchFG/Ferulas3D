@@ -1,0 +1,14 @@
+    <div
+      #contenedor
+      class="relative overflow-hidden rounded-xl bg-slate-900"
+      [style.height.px]="altura()"
+    >
+      <div class="absolute left-2.5 top-2.5 max-w-[80%] rounded-md bg-slate-900/80 px-3 py-1 text-[13px] text-slate-400">
+        {{ estado() }}
+      </div>
+      @if (leyenda()) {
+        <div class="pointer-events-none absolute inset-x-3 bottom-3 text-center text-xs text-slate-500">
+          {{ leyenda() }}
+        </div>
+      }
+    </div>

@@ -1,0 +1,35 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+ngserve.err.log
+ngserve.out.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.sqlite3
+db.sqlite3
+.env
+.env.*
+venv/
+env/
+backend/env/
+media/
+staticfiles/
+
+# Node / Angular
+node_modules/
+dist/
+.tmp/
+.angular/
+coverage/
+
+# Local
+*.local

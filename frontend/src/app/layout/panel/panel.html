@@ -1,0 +1,68 @@
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h4 class="mb-1 text-xl font-semibold tracking-tight">Hola, {{ auth.nombreMostrado() }}</h4>
+        <p class="mb-0 text-[0.85rem] text-slate-500 dark:text-slate-400">{{ auth.usuario()?.rol_display }}</p>
+      </div>
+    </div>
+
+    <div class="grid gap-3 md:grid-cols-2">
+      <a
+        routerLink="/pacientes"
+        class="rounded-xl border border-slate-200 bg-white p-6 text-inherit shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
+      >
+        <div
+          class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-blue-100 to-blue-200 dark:from-blue-900 dark:to-blue-800"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+        </div>
+        <h5 class="mb-1 text-lg font-semibold tracking-tight">Mis pacientes</h5>
+        <p class="mb-0 text-[0.85rem] text-slate-500 dark:text-slate-400">
+          Gestiona pacientes, escaneos 3D y férulas.
+        </p>
+      </a>
+
+      <a
+        routerLink="/historial"
+        class="rounded-xl border border-slate-200 bg-white p-6 text-inherit shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900"
+      >
+        <div
+          class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-100 to-emerald-200 dark:from-emerald-900 dark:to-emerald-800"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+        </div>
+        <h5 class="mb-1 text-lg font-semibold tracking-tight">Historial de férulas</h5>
+        <p class="mb-0 text-[0.85rem] text-slate-500 dark:text-slate-400">
+          Revisa, valida y descarga férulas terminadas.
+        </p>
+      </a>
+    </div>
+
+    <div class="mt-3 rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <h6 class="mb-3 font-semibold">Flujo de trabajo</h6>
+      <div class="flex flex-wrap gap-3">
+        @for (paso of pasos; track paso.numero) {
+          <div class="flex flex-1 basis-[150px] items-center gap-2">
+            @if (paso.numero >= 4) {
+              <span
+                class="inline-flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[0.75rem] font-bold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300"
+              >{{ paso.numero }}</span>
+            } @else {
+              <span
+                class="inline-flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-full bg-blue-100 text-[0.75rem] font-bold text-blue-800 dark:bg-blue-500/20 dark:text-blue-300"
+              >{{ paso.numero }}</span>
+            }
+            <span class="text-[0.85rem]">{{ paso.texto }}</span>
+          </div>
+        }
+      </div>
+    </div>

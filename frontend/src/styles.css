@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Férulas 3D Studio — estilos globales
+   Tailwind CSS v4. El resto del diseño se hace con utilidades en las
+   plantillas .html de cada componente.
+   ========================================================================== */
+
+@import 'tailwindcss';
+
+/* Modo oscuro: la misma clase .app-dark que alterna TemaService en <html>
+   (también la usa PrimeNG como darkModeSelector). */
+@custom-variant dark (&:where(.app-dark, .app-dark *));
+
+/* Tokens del tema */
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.app-dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-screen bg-slate-50 font-sans text-slate-800 antialiased;
+  }
+
+  html.app-dark body {
+    @apply bg-slate-950 text-slate-200;
+  }
+
+  app-root {
+    @apply flex min-h-screen flex-col;
+  }
+}

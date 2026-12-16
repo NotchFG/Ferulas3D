@@ -1,0 +1,62 @@
+    @if (escaneo(); as e) {
+      <div class="mb-3 flex items-center justify-between gap-2">
+        <div>
+          <h4 class="mb-1 text-xl font-semibold tracking-tight">
+            {{ e.zona_display }}
+            <p-badge [value]="e.formato" severity="secondary" />
+          </h4>
+          <p class="mb-0 text-sm text-slate-500 dark:text-slate-400">{{ e.paciente_nombre }}</p>
+        </div>
+        <a [routerLink]="['/pacientes', e.paciente]" pButton severity="secondary" variant="outlined" size="small">Volver</a>
+      </div>
+
+      <div class="mb-3 flex flex-wrap gap-2">
+        <button
+          pButton
+          severity="secondary"
+          [variant]="version() === 'original' ? undefined : 'outlined'"
+          size="small"
+          type="button"
+          (click)="cambiar('original')"
+        >Original</button>
+
+        @if (e.tiene_limpio) {
+          <button
+            pButton
+            severity="success"
+            [variant]="version() === 'limpio' ? undefined : 'outlined'"
+            size="small"
+            type="button"
+            (click)="cambiar('limpio')"
+          >Procesado</button>
+        }
+        @if (e.tiene_volumen) {
+          <button
+            pButton
+            severity="primary"
+            [variant]="version() === 'volumen' ? undefined : 'outlined'"
+            size="small"
+            type="button"
+            (click)="cambiar('volumen')"
+          >Con grosor</button>
+        }
+        @if (e.tiene_ventilado) {
+          <button
+            pButton
+            severity="info"
+            [variant]="version() === 'ventilado' ? undefined : 'outlined'"
+            size="small"
+            type="button"
+            (click)="cambiar('ventilado')"
+          >Ventilado</button>
+        }
+      </div>
+
+      <app-visor3d [escaneoId]="e.id" [version]="version()" [altura]="500" />
+
+      <p class="mt-2 mb-0 text-xs text-slate-500 dark:text-slate-400">
+        Click izquierdo: rotar · Rueda: zoom · Click derecho: mover
+      </p>
+    } @else {
+      <p class="text-slate-500 dark:text-slate-400">Cargando escaneo…</p>
+    }

@@ -1,0 +1,78 @@
+    <div class="mb-3 flex items-center justify-between gap-2">
+      <div>
+        <h4 class="mb-1 text-xl font-semibold tracking-tight">Historial de férulas</h4>
+        <p class="mb-0 text-sm text-slate-500 dark:text-slate-400">Férulas listas para imprimir</p>
+      </div>
+    </div>
+
+    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <p-table [value]="escaneos()">
+        <ng-template #header>
+          <tr>
+            <th>Fecha</th>
+            <th>Paciente</th>
+            <th>Zona</th>
+            <th>Ventilación</th>
+            <th>Estado</th>
+            <th class="text-right">Acciones</th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-e>
+          <tr>
+            <td class="whitespace-nowrap">{{ e.creado | date: 'dd/MM/yyyy' }}</td>
+            <td><strong>{{ e.paciente_nombre }}</strong></td>
+            <td>{{ e.zona_display }}</td>
+            <td class="text-sm text-slate-500 dark:text-slate-400">
+              {{ e.reporte.ventilacion?.patron }}
+            </td>
+            <td>
+              @if (e.reporte.validacion?.aprobado) {
+                <p-badge value="Aprobada" severity="success" />
+              } @else if (e.reporte.validacion) {
+                <p-badge value="No apta" severity="danger" />
+              } @else {
+                <p-badge value="Sin validar" severity="secondary" />
+              }
+            </td>
+            <td class="text-right">
+              <div class="flex justify-end gap-1">
+                <a
+                  pButton
+                  severity="secondary"
+                  variant="outlined"
+                  size="small"
+                  [routerLink]="['/escaneos', e.id, 'visor']"
+                  [queryParams]="{ version: 'ventilado' }"
+                >Ver</a>
+                @if (e.reporte.validacion?.aprobado) {
+                  <button pButton severity="success" size="small" type="button" (click)="descargar(e.id, 'stl')">
+                    STL
+                  </button>
+                  <button
+                    pButton
+                    severity="success"
+                    variant="outlined"
+                    size="small"
+                    type="button"
+                    (click)="descargar(e.id, '3mf')"
+                  >3MF</button>
+                }
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template #emptymessage>
+          <tr>
+            <td colspan="6" class="py-10 text-center">
+              <p class="mb-0 text-slate-500 dark:text-slate-400">
+                {{ cargando() ? 'Cargando historial…' : 'Aún no tienes férulas terminadas.' }}
+              </p>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+
+    <div class="mt-3">
+      <a routerLink="/panel" pButton severity="secondary" variant="outlined" size="small">Volver al panel</a>
+    </div>

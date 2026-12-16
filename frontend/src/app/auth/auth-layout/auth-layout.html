@@ -1,0 +1,36 @@
+    <div class="fondo-auth relative flex min-h-screen items-center">
+      <button
+        pButton
+        severity="secondary"
+        variant="outlined"
+        size="small"
+        type="button"
+        class="boton-tema absolute right-5 top-4 z-10"
+        [attr.aria-label]="tema.oscuro() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+        [title]="tema.oscuro() ? 'Modo claro' : 'Modo oscuro'"
+        (click)="tema.alternar()"
+      >
+        <span [class]="tema.oscuro() ? 'pi pi-sun' : 'pi pi-moon'"></span>
+      </button>
+
+      <div class="flex w-full justify-center px-4 py-12">
+        <div class="w-full max-w-sm">
+          <div class="mb-4 text-center">
+            <div
+              class="mb-5 inline-flex h-16 w-16 items-center justify-center rounded-[18px] bg-gradient-to-br from-blue-600 to-indigo-600 shadow-lg shadow-blue-600/40"
+            >
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+            </div>
+            <h4 class="mb-1 text-2xl font-bold tracking-tight">{{ titulo() }}</h4>
+            @if (subtitulo()) {
+              <p class="mb-0 text-sm text-slate-500 dark:text-slate-400">{{ subtitulo() }}</p>
+            }
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl shadow-slate-900/20 dark:border-slate-800 dark:bg-slate-900">
+            <ng-content />
+          </div>
+        </div>
+      </div>
+    </div>

@@ -1,0 +1,24 @@
+/* Solo lo que no se resuelve con utilidades de Tailwind. */
+.marca-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-right: 10px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+.boton-tema {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boton-tema :is(.pi-sun, .pi-moon) {
+  font-size: 0.95rem;
+}

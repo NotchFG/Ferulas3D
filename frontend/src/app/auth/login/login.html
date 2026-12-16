@@ -1,0 +1,90 @@
+    <app-auth-layout
+      titulo="Férulas 3D Studio"
+      subtitulo="Ingresa tus credenciales para continuar"
+    >
+      <div class="mb-5">
+        <h5 class="m-0 text-[1.1rem] font-bold tracking-tight">Iniciar sesión</h5>
+        <p class="mt-1 mb-0 text-[0.8rem] text-slate-500 dark:text-slate-400">
+          Acceso exclusivo para operadores clínicos.
+        </p>
+      </div>
+
+      <form [formGroup]="formulario" (ngSubmit)="enviar()">
+        <div class="mb-3">
+          <label class="mb-1.5 block text-xs font-semibold text-slate-500 dark:text-slate-400" for="username">
+            Usuario o correo
+          </label>
+          <p-iconfield>
+            <p-inputicon styleClass="pi pi-user" />
+            <input
+              id="username"
+              type="text"
+              pInputText
+              class="w-full"
+              formControlName="username"
+              autocomplete="username"
+              placeholder="demo"
+              autofocus
+              [invalid]="invalido('username')"
+            />
+          </p-iconfield>
+          @if (invalido('username')) {
+            <div class="mt-1.5 text-xs text-red-600 dark:text-red-400">Ingresa tu usuario o correo.</div>
+          }
+        </div>
+
+        <div class="mb-4">
+          <label class="mb-1.5 block text-xs font-semibold text-slate-500 dark:text-slate-400" for="password">
+            Contraseña
+          </label>
+          <div class="relative">
+            <p-iconfield>
+              <p-inputicon styleClass="pi pi-lock" />
+              <input
+                id="password"
+                [type]="verClave() ? 'text' : 'password'"
+                pInputText
+                class="w-full"
+                formControlName="password"
+                autocomplete="current-password"
+                placeholder="••••••••"
+                [invalid]="invalido('password')"
+              />
+            </p-iconfield>
+            <button
+              type="button"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer border-0 bg-transparent p-1 text-[0.95rem] text-slate-500 transition hover:text-blue-600 dark:text-slate-400"
+              [attr.aria-label]="verClave() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+              [title]="verClave() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+              (click)="verClave.set(!verClave())"
+            >
+              <span [class]="verClave() ? 'pi pi-eye-slash' : 'pi pi-eye'"></span>
+            </button>
+          </div>
+          @if (invalido('password')) {
+            <div class="mt-1.5 text-xs text-red-600 dark:text-red-400">Ingresa tu contraseña.</div>
+          }
+        </div>
+
+        <button
+          pButton
+          type="submit"
+          severity="primary"
+          size="large"
+          fluid
+          [disabled]="cargando()"
+        >
+          @if (cargando()) {
+            <span class="pi pi-spin pi-spinner"></span>
+            <span class="ml-2">Verificando…</span>
+          } @else {
+            Iniciar sesión
+          }
+        </button>
+      </form>
+
+      <div class="mt-5 flex items-center justify-center gap-1.5 text-center text-[0.72rem] text-slate-500 dark:text-slate-400">
+        <span class="pi pi-shield shrink-0 text-[0.8rem]"></span>
+        <span>Sesión protegida con token de acceso · El acceso lo habilita el administrador.</span>
+      </div>
+    </app-auth-layout>

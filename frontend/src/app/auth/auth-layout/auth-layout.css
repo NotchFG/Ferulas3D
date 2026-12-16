@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  flex: 1;
+}
+
+/* Fondo con dos degradados radiales (no se expresa cómodo como utilidad). */
+.fondo-auth {
+  background:
+    radial-gradient(40rem 20rem at 15% -5%, rgba(37, 99, 235, 0.14), transparent 60%),
+    radial-gradient(35rem 18rem at 90% 110%, rgba(99, 102, 241, 0.14), transparent 60%);
+  transition: background 0.25s ease;
+}
+
+:host-context(html.app-dark) .fondo-auth {
+  background:
+    radial-gradient(40rem 20rem at 15% -5%, rgba(37, 99, 235, 0.22), transparent 60%),
+    radial-gradient(35rem 18rem at 90% 110%, rgba(139, 92, 246, 0.16), transparent 60%);
+}
+
+.boton-tema {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.boton-tema :is(.pi-sun, .pi-moon) {
+  font-size: 0.95rem;
+}
